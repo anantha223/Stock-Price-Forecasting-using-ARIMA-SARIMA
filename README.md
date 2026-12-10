@@ -1,74 +1,51 @@
-**📈 Apple Stock Forecasting using ARIMA & SARIMA**
-**📌 Overview**
+# Apple Stock Price Forecasting: ARIMA vs SARIMA
 
-This project focuses on forecasting stock prices of Apple Inc. using time-series models such as ARIMA and SARIMA. It analyzes historical stock data to identify trends, patterns, and seasonality, enabling accurate future price predictions.
+A time-series forecasting project that explores Apple's (AAPL) historical stock prices and compares statistical forecasting approaches.
 
-**🎯 Problem Statement**
+## Project objective
 
-Stock prices are highly time-dependent and influenced by trends and seasonal patterns.
-The goal of this project is to:
+Explore historical closing prices, check stationarity, train ARIMA and SARIMA models, and compare their forecasts against a simple naive baseline using a chronological holdout set.
 
-Predict future stock prices
-Capture trend and seasonality in data
-Support data-driven financial analysis
-**📊 Dataset**
-Historical stock price data of Apple
-Includes:
-Date
-Open, High, Low, Close prices
-Volume
-**🏗️ Project Architecture**
-Raw Stock Data
-        ↓
-Data Preprocessing
-(Cleaning, Date Formatting)
-        ↓
-Exploratory Data Analysis
-(Trend & Pattern Analysis)
-        ↓
-Stationarity Check
-(Time-Series Validation)
-        ↓
-Data Transformation
-(Differencing)
-        ↓
-Model Building
-(ARIMA / SARIMA)
-        ↓
-Model Evaluation
-(Performance Metrics)
-        ↓
-Forecasting
-(Future Stock Prices)
-**⚙️ Approach**
-1. Data Preprocessing
-Converted date column into proper datetime format
-Organized data for time-series analysis
-2. Exploratory Data Analysis
-Visualized stock price trends
-Identified patterns and fluctuations
-3. Stationarity Check
-Ensured the data meets time-series modeling requirements
-4. Data Transformation
-Applied differencing to stabilize the mean
-5. Model Building
-Used ARIMA for trend-based forecasting
-Used SARIMA for seasonal pattern detection
-6. Model Evaluation
-Evaluated performance using statistical metrics
-7. Forecasting
-Predicted future stock prices based on historical trends
-**📈 Results**
-Successfully captured stock price trends
-SARIMA improved forecasting by handling seasonality
-Generated reliable short-term predictions
-**🚀 Features**
-Time-series forecasting using statistical models
-Trend and seasonality analysis
-Real-world financial dataset
-Comparative modeling (ARIMA vs SARIMA)
-**🛠️ Tech Stack**
-Python
-Pandas, NumPy
-Statsmodels
-Matplotlib
+## Notebooks
+
+| Notebook | Description |
+|---|---|
+| [Original exploration notebook](Stock%20Price%20Forecasting%20using%20ARIMA%20%26%20SARIMA.ipynb) | Initial exploration of AAPL prices, ADF testing, differencing, and an ARIMA forecast. |
+| [Model evaluation notebook](Stock_Forecasting_ARIMA_SARIMA_Evaluation.ipynb) | Improved workflow with chronological train/test split, ARIMA and SARIMA comparison, naive baseline, MAE/RMSE/MAPE, residual plot, and a 10-business-day forecast. |
+
+## Workflow in the evaluation notebook
+
+1. Download adjusted AAPL daily prices from Yahoo Finance (2021-01-01 to 2024-01-01).
+2. Inspect the data and visualize the closing-price series.
+3. Run the Augmented Dickey-Fuller test on the original and first-differenced series.
+4. Split observations chronologically (first 80% for training, final 20% for testing).
+5. Fit ARIMA (1, 1, 1) and SARIMA (1, 1, 1) x (1, 1, 1, 5) on the training set.
+6. Compare both models with a naive last-training-value baseline.
+7. Calculate MAE, RMSE, and MAPE on the held-out test period and visualize actual versus predicted prices.
+8. Inspect ARIMA residuals and generate a 10-business-day forecast after fitting on all available observations.
+
+## Evaluation
+
+The notebook calculates metrics at runtime. No performance values are hard-coded in this README. Identify the best model from the test-period results after executing the notebook; SARIMA is not assumed to outperform ARIMA.
+
+## Tools and libraries
+
+- Python
+- yfinance
+- pandas and NumPy
+- Matplotlib
+- statsmodels
+- scikit-learn
+
+## Run the project
+
+1. Open the evaluation notebook in Google Colab or Jupyter Notebook.
+2. Run the installation cell.
+3. Run all cells from top to bottom with internet access so the notebook can retrieve AAPL data from Yahoo Finance.
+
+## Limitations
+
+- The seasonal period of five trading sessions is a modeling assumption for comparison, not a proven market pattern.
+- Results depend on the selected historical period and train/test split. Walk-forward validation would provide a stronger assessment.
+- These univariate models do not include news, company fundamentals, macroeconomic variables, or other external drivers.
+- This is an educational project, not investment advice. Historical performance does not guarantee future results.
